@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensorika Education - IT o'quv markazi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon"
+        href="https://sensorika.uz/uploads/posts/2021-06/1624529825_1522820181_photo233710126177036760.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <style>
+        /* Kartalarni filtrlash uchun qo'shimcha CSS */
+        .card {
+            transition: all 0.3s ease;
+        }
+
+        .kurs-btn {
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .kurs-btn:hover {
+            background-color: #f8f9fa;
+        }
+
+        .kurs-btn.active {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="nav_left">
+            <div class="nav_menu">
+                <button class="btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions"
+                    aria-controls="offcanvasWithBothOptions">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-justify" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M2 12.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5m0-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5" />
+                    </svg>
+                </button>
+
+                <div class="offcanvas offcanvas-start" data-bs-scroll="true" tabindex="-2" id="offcanvasWithBothOptions"
+                    aria-labelledby="offcanvasWithBothOptionsLabel">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title" id="offcanvasWithBothOptionsLabel"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <button class="bnt">Faxrli o'quvchilar</button>
+                        <button class="nt kurs-btn" id="kompyuterSavodxonligiBtn" data-kurs="Kompyuter Savodxonligi">Kompyuter Savodxonligi</button>
+                        <div class="t22">
+                            <button class="t2 kurs-btn" data-kurs="Back-End">Back-End</button>
+                            <button class="t2 kurs-btn" data-kurs="Front-End">Front-End</button>
+                        </div>
+                        <div class="t333">
+                            <button class="t3 kurs-btn" data-kurs="Python">Python</button>
+                            <button class="t3 kurs-btn" data-kurs="3DsMax">3DsMax</button>
+                            <button class="t3 kurs-btn" data-kurs="AutoCad">AutoCad</button>
+                        </div>
+                        <button class="t6 kurs-btn" data-kurs="Data Science">Data Science</button>
+                        <button class="t7 kurs-btn" data-kurs="Social Media Marketing">Social Media Marketing</button>
+                        <div class="t888">
+                            <button class="t8">Yangiliklar</button>
+                            <button class="t8">Video</button>
+                            <button class="t8">Frilansing</button>
+                        </div>
+                        <button class="t9">Bepul ta'lim</button>
+                        <button class="t10">Ma'lumotlar bazasi</button>
+                        <button class="t11">SHAXSIY KABINET</button>
+                    </div>
+                </div>
+            </div>
+            <div class="nav_logo">
+                <a href="index.html">
+                    <img src="./foto/Sensorika logo.png" alt="">
+                </a>
+            </div>
+            <div class="nav_search">
+                <input type="text" placeholder="Izlash...">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="nav_right">
+            <a href="#">O'qimoqchiman!</a>
+            <a href="#">Shaxsiy kabinet</a>
+        </div>
+    </nav>
+
+    <section>
+        <div class="pupil_list">
+            <h1>Top O'quvchilar</h1>
+            <button id="showAllBtn">To'liq ro'yxat</button>
+        </div>
+        <div class="card_box" id="cardContainer">
+            <!-- Kompyuter Savodxonligi kursi o'quvchilari -->
+            <div class="card_box">
+                <div class="card" data-kurs="Kompyuter Savodxonligi">
+                    <div class="card_head">
+                        <img src="./foto/1.Jasmina.jpg" alt="">
+                    </div>
+                    <div class="card_body">
+                        <h2>Sevinova Jasmina</h2>
+                        <p>"Kompyuter savodxonligi"
+                            <br> o'quv kursi bitiruvchisi
+                        </p>
+                        <div class="card_star">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <button><p>gomework</p></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card_box">
+                <div class="card" data-kurs="Kompyuter Savodxonligi">
+                    <div class="card_head">
+                        <img src="./foto/2.Laylo.jpg" alt="">
+                    </div>
+                    <div class="card_body">
+                        <h2>Muhiddinova Laylo</h2>
+                        <p>"Kompyuter savodxonligi"
+                            <br> o'quv kursi bitiruvchisi
+                        </p>
+                        <div class="card_star">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <button><p>gomework</p></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            rslar) -->
+            <div class="card_box">
+                <div class="card" data-kurs="3DsMax">
+                    <div class="card_head">
+                        <img src="./foto/10.Farhod.jpg" alt="">
+                    </div>
+                    <div class="card_body">
+                        <h2>Xolmurodov Farxod</h2>
+                        <p>"3DsMax" o'quv kursi
+                            <br> bitiruvchisi
+                        </p>
+                        <div class="card_star">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-star-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                            </svg>
+                            <button><p>gomework</p></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+           
+            
+        </div>
+    </section>
+
+    <script>
+      
+        document.getElementById('kompyuterSavodxonligiBtn').addEventListener('click', function() {
+      
+            const cards = document.querySelectorAll('.card');
+            
+           
+            cards.forEach(card => {
+                
+                if (card.getAttribute('data-kurs') === 'Kompyuter Savodxonligi') {
+                    card.parentElement.classList.remove('hidden');
+                } else {
+                    
+                    card.parentElement.classList.add('hidden');
+                }
+            });
+            
+          
+            document.querySelectorAll('.kurs-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            this.classList.add('active');
+        });
+
+        
+        document.getElementById('showAllBtn').addEventListener('click', function() {
+           
+            const cardBoxes = document.querySelectorAll('.card_box');
+            cardBoxes.forEach(box => {
+                box.classList.remove('hidden');
+            });
+            
+            
+            document.querySelectorAll('.kurs-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        });
+
+       
+        document.querySelectorAll('.kurs-btn').forEach(btn => {
+            if (btn.id !== 'kompyuterSavodxonligiBtn') {
+                btn.addEventListener('click', function() {
+                    const kurs = this.getAttribute('data-kurs');
+                    
+                 
+                    const cards = document.querySelectorAll('.card');
+                    
+                 
+                    cards.forEach(card => {
+                       
+                        if (card.getAttribute('data-kurs') === kurs) {
+                            card.parentElement.classList.remove('hidden');
+                        } else {
+                          
+                            card.parentElement.classList.add('hidden');
+                        }
+                    });
+                    
+                   
+                    document.querySelectorAll('.kurs-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

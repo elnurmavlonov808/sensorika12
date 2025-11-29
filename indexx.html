@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'quvchi ma'lumotlari - Sensorika</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { font-family: Arial, sans-serif; }
+
+        .student-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin: 40px auto;
+            max-width: 600px;
+            overflow: hidden;
+        }
+
+        .student-header {
+            background: #3498db;
+            color:white;
+            padding: 30px 20px;
+            text-align:center;
+        }
+
+        .student-photo {
+            width:120px; height:120px;
+            border-radius:50%;
+            border:4px solid #fff;
+            margin:0 auto 15px;
+            overflow:hidden;
+        }
+
+        .student-photo img {
+            width:100%; 
+            height:100%; 
+            object-fit:cover;
+        }
+
+        .info-item {
+            margin-bottom:20px;
+            border-left:4px solid #3498db;
+            padding-left:12px;
+        }
+
+        .info-label {
+            font-size:12px;
+            color:#666;
+            font-weight:bold;
+            text-transform:uppercase;
+        }
+
+        .info-value { font-size:16px; }
+
+        .student-images img {
+            width:100%;
+            border-radius:15px;
+            margin-bottom:20px;
+        }
+
+        .back-button {
+            background:#3498db;
+            color:white;
+            border:none;
+            border-radius:25px;
+            padding:12px 30px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="student-card">
+
+        <div class="student-header">
+            <div class="student-photo">
+                <img id="studentPhoto" src="" alt="">
+            </div>
+            <div id="studentName" class="student-name">-</div>
+            <div id="studentCourse" class="student-course">-</div>
+        </div>
+
+        <div class="student-info p-4">
+
+            <div class="info-item">
+                <div class="info-label">Tug'ilgan yili</div>
+                <div class="info-value" id="studentBirthYear">-</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Diplom raqami</div>
+                <div class="info-value" id="studentDiplomaNumber">-</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Diplom berilgan sana</div>
+                <div class="info-value" id="studentDiplomaDate">-</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">O'quv kursi</div>
+                <div class="info-value" id="studentStudyCourse">-</div>
+            </div>
+
+            <div class="student-images" id="studentImages"></div>
+
+            <div class="text-center">
+                <a href="index.html" class="btn back-button mt-3">Asosiy sahifaga qaytish</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const studentId = urlParams.get("id");
+
+    const students = [
+    {
+        id: 1,
+        fio: "SEVINOVA JASMINA",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/1.Jasmina.jpg",
+        tugilganYili: "2007",
+        diplomRaqami: "21552010-SJN",
+        diplomSana: "22.10.2023",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2023-10/1697973658_img_20231021_180048-copy.jpg"
+        ]
+    },
+    {
+        id: 2,
+        fio: "MUHIDDINOVA LAYLO",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/2.Laylo.jpg",
+        tugilganYili: "2005",
+        diplomRaqami: "21552011-ML",
+        diplomSana: "15.11.2023",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2023-10/1697083968_photo_2023-10-12_08-50-02-2.jpg"
+        ]
+    },
+    {
+        id: 3,
+        fio: "KARIMOV SHOHJAXON",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/3.Shohjaxon.jpg",
+        tugilganYili: "2004",
+        diplomRaqami: "21552012-KS",
+        diplomSana: "20.11.2023",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2023-04/1680876014_photo_2023-04-06_20-14-41.jpg"
+        ]
+    },
+    {
+        id: 4,
+        fio: "TOSHOVA NAVRUZOY",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/4.Navruzoy.jpg",
+        tugilganYili: "2006",
+        diplomRaqami: "21552013-TN",
+        diplomSana: "25.11.2023",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2022-01/1643461010_toshova2.jpg"
+        ]
+    },
+    {
+        id: 5,
+        fio: "MURODOV AMIRBEK",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/5.Amirbek.jpg",
+        tugilganYili: "2003",
+        diplomRaqami: "21552014-MA",
+        diplomSana: "30.11.2023",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2024-04/1713930297_photo_46_2024-04-24_08-15-51.jpg"
+        ]
+    },
+    {
+        id: 6,
+        fio: "SOYIBOV SARDORBEK",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/6.Sardorbek.jpg",
+        tugilganYili: "2004",
+        diplomRaqami: "21552015-SS",
+        diplomSana: "05.12.2023",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2024-05/1716373913_photo_49_2024-05-22_14-45-36.jpg"
+        ]
+    },
+    {
+        id: 7,
+        fio: "AXMEDOV SARVAR",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/7.Sarvar.jpg",
+        tugilganYili: "2002",
+        diplomRaqami: "21552016-AS",
+        diplomSana: "10.12.2023",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2024-02/1707108202_photo_2024-02-05_09-07-26-2.jpg"
+        ]
+    },
+    {
+        id: 8,
+        fio: "PO'LATOV ULUG'BEK",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/8.Ulug'bek.jpg",
+        tugilganYili: "2001",
+        diplomRaqami: "21552017-PU",
+        diplomSana: "15.12.2023",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2024-04/1713929705_photo_30_2024-04-24_08-15-51.jpg"
+        ]
+    },
+    {
+        id: 9,
+        fio: "MALIKOV XONDAMIR",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/9.Hondamir.jpg",
+        tugilganYili: "2003",
+        diplomRaqami: "21552018-MX",
+        diplomSana: "20.12.2023",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2024-11/1731131734_img_3844-kopirovat.jpg"
+        ]
+    },
+    {
+        id: 10,
+        fio: "XOLMURODOV FARXOD",
+        kurs: "3DsMax",
+        rasm: "./foto/10.Farhod.jpg",
+        tugilganYili: "2000",
+        diplomRaqami: "21552019-XF",
+        diplomSana: "25.12.2023",
+        oquvKursi: "3DsMax",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2023-09/medium/1693541588_photo_2023-08-31_19-57-27-2.jpg"
+        ]
+    },
+    {
+        id: 11,
+        fio: "XUDOYOROV NIGORA",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/11.Nigora.jpg",
+        tugilganYili: "2005",
+        diplomRaqami: "21552020-XN",
+        diplomSana: "30.12.2023",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2022-01/medium/1643460978_xudoyberdiyeva2.jpg"
+        ]
+    },
+    {
+        id: 12,
+        fio: "SANAKULOVA ZARINA",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/12.Zarina.jpg",
+        tugilganYili: "2006",
+        diplomRaqami: "21552021-SZ",
+        diplomSana: "05.01.2024",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2023-06/1685676373_photo_2023-06-01_21-33-53.jpg"
+        ]
+    },
+    {
+        id: 13,
+        fio: "AHMADOV JONIBEK",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/13.JONIBEK.jpg",
+        tugilganYili: "2004",
+        diplomRaqami: "21552022-AJ",
+        diplomSana: "10.01.2024",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2023-03/medium/1677727713_photo_2023-03-01_16-28-04-2.jpg"
+        ]
+    },
+    {
+        id: 14,
+        fio: "ESHONOV SAIDAZIM",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/14.SAIDAZIM.jpg",
+        tugilganYili: "2003",
+        diplomRaqami: "21552023-ES",
+        diplomSana: "15.01.2024",
+        oquvKursI: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2023-10/medium/1697008527_photo_2023-10-10_12-38-30.jpg"
+        ]
+    },
+    {
+        id: 15,
+        fio: "OKMIRZAYEV OZOD",
+        kurs: "Kompyuter savodxonligi",
+        rasm: "./foto/15.OZOD.jpg",
+        tugilganYili: "2002",
+        diplomRaqami: "21552024-OO",
+        diplomSana: "20.01.2024",
+        oquvKursi: "Kompyuter savodxonligi",
+        rasmlar: [
+            "https://sensorika.uz/uploads/posts/2024-10/1729738799_img_3337-kopirovat.jpg"
+        ]
+    }
+];
+
+    function displayStudentInfo() {
+        const student = students.find(s => s.id == studentId);
+
+        if (!student) {
+            document.querySelector(".student-card").innerHTML =
+                `<div class="text-center p-5"><h3>O'quvchi topilmadi!</h3></div>`;
+            return;
+        }
+
+        document.getElementById("studentPhoto").src = student.rasm;
+        document.getElementById("studentName").textContent = student.fio;
+        document.getElementById("studentCourse").textContent = student.kurs;
+        document.getElementById("studentBirthYear").textContent = student.tugilganYili;
+        document.getElementById("studentDiplomaNumber").textContent = student.diplomRaqami;
+        document.getElementById("studentDiplomaDate").textContent = student.diplomSana;
+        document.getElementById("studentStudyCourse").textContent = student.oquvKursi;
+
+        let imgDiv = document.getElementById("studentImages");
+        student.rasmlar.forEach(src => {
+            let img = document.createElement("img");
+            img.src = src;
+            imgDiv.appendChild(img);
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", displayStudentInfo);
+</script>
+
+</body>
+</html>
